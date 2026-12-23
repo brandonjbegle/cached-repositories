@@ -92,7 +92,10 @@ class LaravelCache implements CacheInterface
             $minutes = $this->minutes;
         }
 
-        return $this->tags($this->tags)->put($key, $value, $minutes);
+        // Laravel expects seconds; null stores the item forever.
+        $seconds = is_null($minutes) ? null : $minutes * 60;
+
+        return $this->tags($this->tags)->put($key, $value, $seconds);
     }
 
     /**
